@@ -1,0 +1,20 @@
+provider: aws
+
+env:
+- name: AWS_DEFAULT_REGION
+  value: eu-west-2
+
+serviceAccount:
+  annotations:
+    eks.amazonaws.com/role-arn: "arn:aws:iam::805477068110:role/external-dns"
+
+domainFilters:
+- lab.abdirahmanroble.co.uk
+
+image:
+  registry: docker.io
+  repository: bitnamilegacy/external-dns
+  tag: 0.18.0-debian-12-r4
+
+aws:
+  region: eu-west-2
