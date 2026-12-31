@@ -40,9 +40,7 @@ resource "helm_release" "external_dns" {
 resource "helm_release" "argocd_deploy" {
 
   name       = "argocd"
-  repository = "https://argoproj.github.io/argo-helm"
-  chart      = "argo-cd"
-  version    = "5.19.15"
+  chart      = "https://github.com/argoproj/argo-helm/releases/download/argo-cd-5.19.15/argo-cd-5.19.15.tgz"
   timeout    = "600"
 
   namespace        = "argo-cd"

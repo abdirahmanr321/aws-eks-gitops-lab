@@ -29,5 +29,24 @@ module "eks" {
     }
   }
 
+  node_security_group_additional_rules = {
+    ingress_nodes_http = {
+      description = "Node-to-node HTTP for Kubernetes services"
+      protocol    = "tcp"
+      from_port   = 80
+      to_port     = 80
+      type        = "ingress"
+      self        = true
+    }
+    ingress_nodes_https = {
+      description = "Node-to-node HTTPS for Kubernetes ingress"
+      protocol    = "tcp"
+      from_port   = 443
+      to_port     = 443
+      type        = "ingress"
+      self        = true
+    }
+  }
+
   tags = local.tags
 }
